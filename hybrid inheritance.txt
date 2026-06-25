@@ -1,0 +1,38 @@
+interface client {
+    void visit();
+}
+interface employee_1 {
+    void work();
+}
+interface employee_2{
+    void show();
+}
+class Manager {
+    void access() {
+        System.out.println("Managing the office...");
+    }
+}
+class Assistant_Manager extends Manager implements client ,employee_1, employee_2 {
+    @Override
+    public void visit()
+    {
+        System.out.println("visiting the office...");
+    }
+    @Override
+    public void work() {
+        System.out.println("Managing the client...");
+    }
+    @Override
+    public void show() {
+        System.out.println("Showing the work for client...");
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Assistant_Manager d = new Assistant_Manager();
+        d.visit();
+        d.work();
+        d.show();
+        d.access();
+    }
+}
